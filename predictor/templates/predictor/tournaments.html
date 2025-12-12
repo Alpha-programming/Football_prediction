@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="mb-3">🏆 Knockout Tournaments</h2>
+
+<ul>
+{% for t in tournaments %}
+    <li style="font-size:18px;">
+        <a href="{% url 'knockout_detail' t.id %}">
+            {{ t.name }} - {{ t.season }}
+        </a>
+    </li>
+{% empty %}
+    <p>No tournaments created yet.</p>
+{% endfor %}
+</ul>
+{% endblock %}

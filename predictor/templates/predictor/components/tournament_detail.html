@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🏆 {{ tournament.name }} - {{ tournament.season }}</h2>
+<hr>
+
+{% for section in bracket %}
+    <h3 style="margin-top:20px;">🔹 {{ section.round.name }}</h3>
+    <table border="1" cellpadding="8" cellspacing="0" width="70%">
+        <tr>
+            <th>Team 1</th><th>Team 2</th><th>Result</th><th>Winner</th>
+        </tr>
+
+        {% for tie in section.ties %}
+        <tr>
+            <td>{{ tie.team1.name }}</td>
+            <td>{{ tie.team2.name }}</td>
+            <td>
+                {% if tie.agg_team1 %} {{ tie.agg_team1 }} : {{ tie.agg_team2 }}
+                    {% if tie.decided_by %} ({{ tie.decided_by }}) {% endif %}
+                {% else %}
+                    Pending
+                {% endif %}
+            </td>
+            <td>
+                {% if tie.winner %}
+                    <b style="color:green;">{{ tie.winner.name }}</b>
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% endfor %}
+
+{% if winner %}
+<hr>
+<h1 style="color:gold; margin-top:20px;">
+    🏆 Champion: <b>{{ winner.name }}</b>
+</h1>
+{% endif %}
+
+{% endblock %}

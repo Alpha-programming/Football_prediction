@@ -1,0 +1,58 @@
+<tr>
+    <!-- Rank -->
+    <td>
+        {% if team.position %}
+            {{ team.position }}
+        {% else %}
+            {{ team.predicted_position }}
+        {% endif %}
+    </td>
+
+    <!-- Team Name + Logo -->
+    <td class="text-start">
+        {% if team.team %}
+            <img src="{{ team.team.logo }}" width="30" class="me-2">
+        {% endif %}
+        {% if team.name %}
+            {{ team.name }}
+        {% else %}
+            {{ team.team.name }}
+        {% endif %}
+    </td>
+
+    <!-- Goals Scored -->
+    <td>
+        {% if team.goals_scored is not None %}
+            {{ team.goals_scored }}
+        {% else %}
+            {{ team.predicted_goals_scored|default:"-" }}
+        {% endif %}
+    </td>
+
+    <!-- Goals Conceded -->
+    <td>
+        {% if team.goals_conceded is not None %}
+            {{ team.goals_conceded }}
+        {% else %}
+            {{ team.predicted_goals_conceded|default:"-" }}
+        {% endif %}
+    </td>
+
+    <!-- Points -->
+    <td>
+        {% if team.points is not None %}
+            <strong>{{ team.points }} pts</strong>
+        {% else %}
+            <strong>{{ team.predicted_points|default:"-" }} pts</strong>
+        {% endif %}
+    </td>
+
+    <!-- Matches (only actual standings) -->
+    <td>
+        {% if team.matches is not None %}
+            <strong>{{ team.matches }}</strong>
+        {% else %}
+            -
+        {% endif %}
+    </td>
+</tr>

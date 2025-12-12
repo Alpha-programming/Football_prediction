@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="container my-4 mb-4 text-white">
+<li class="nav-item nav-league-item">
+    <a class="nav-link d-flex align-items-center">
+        <img src="{% static 'images/leagues/' %}{{ league.logo }}.png" class="league-logo league-big" alt="">
+        <h1>{{ league.name }}</h1>
+    </a>
+</li>
+
+
+<!-- Secondary Menu / Tabs -->
+<div class="btn-group mt-4 mb-4" role="group" aria-label="League submenu">
+    <a href="{% url 'league_detail' league.api_id 'standing' %}" class="btn btn-outline-light">Standing</a>
+    <a href="{% url 'league_detail' league.api_id 'predicted' %}" class="btn btn-outline-light">Expected Finish</a>
+
+    {% if league.api_id == 2 or league.api_id == 3 %}
+    <a href="{% url 'league_knockout' league.api_id %}" class="btn btn-outline-light">
+        Knockout Stage
+    </a>
+    {% endif %}
+
+</div>
+
+<!-- Standings Table -->
+{% if standings %}
+<table class="table table-dark table-bordered table-transparent">
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Club</th>
+            <th>GS</th>
+            <th>GA</th>
+            <th>Points</th>
+            <th>Matches</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for team in standings %}
+            {% include "predictor/components/_team_standing.html" %}
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No standings data available.</p>
+{% endif %}
+
+</div>
+{% endblock %}
+

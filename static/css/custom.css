@@ -1,0 +1,94 @@
+/* -------------------- NAVBAR (TRANSPARENT) -------------------- */
+.navbar-custom {
+    background: rgba(0, 0, 0, 0.1);  /* almost fully transparent */
+    backdrop-filter: blur(10px);     /* glass-effect */
+    box-shadow: none;
+}
+
+.navbar-custom .nav-link,
+.navbar-custom .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+.navbar-custom .nav-link:hover {
+    color: #9ecbff !important;
+}
+
+/* -------------------- LOGOS IN NAVBAR -------------------- */
+.league-logo {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+    margin-right: 6px;
+}
+
+.nav-league-item {
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+/* -------------------- BASE BACKGROUND (NAVY BLUE) -------------------- */
+body {
+    background: linear-gradient(135deg, #002040 0%, #003366 45%, #003366 45%);
+    min-height: 100vh;
+    background-attachment: fixed;
+    background-size: cover;
+    color: #f1f1f1;
+}
+
+/* -------------------- CAROUSEL -------------------- */
+.carousel-item img {
+    filter: brightness(55%);
+}
+
+.carousel-caption {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 15px 25px;
+    border-radius: 10px;
+    z-index: 2;
+}
+
+.carousel-caption h5,
+.carousel-caption p {
+    color: #fff !important;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.9);
+}
+
+.carousel-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        rgba(0,0,0,0.15),
+        rgba(0,0,0,0.75)
+    );
+    z-index: 1;
+}
+
+.table-transparent,
+.table-transparent th,
+.table-transparent td {
+    background-color: transparent !important;
+}
+
+.table-transparent.table-striped tbody tr:nth-of-type(odd) {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+.table-transparent.table-bordered th,
+.table-transparent.table-bordered td {
+    border-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+
+.league-big {
+    width: 60px;
+    height: 50px;
+}
